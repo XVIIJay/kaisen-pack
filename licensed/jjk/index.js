@@ -3,7 +3,7 @@ import { mk } from '../../src/engine/appearance.js';
 import * as C from '../../src/packs/common.js';
 import { techniques } from './techniques.js'; import { npcs, mobs } from './people.js'; import { heads, dress } from './heads.js'; import { world, interiors, territories, raids } from './world.js'; import { quests, lore, events } from './story.js';
 export default {
-  id: 'jjk', licensed: true, title: 'KAISEN ONLINE', docTitle: 'Kaisen Online', schoolFaction: 'tokyo', notice: 'Not an official product of the rights holders.',
+  id: 'jjk', licensed: true, uniform: { path: 'guardian', quest: 'g_enrol', name: 'Jujutsu High uniform', shades: ['#1f2136', '#17161d', '#2b2f45', '#2a2440'], trims: ['#c7a040', '#d9dde8', '#b03a34', '#64c4f0', '#7de0a0', '#c9a0ff', '#1f2136', '#e79ab4'] }, title: 'KAISEN ONLINE', docTitle: 'Kaisen Online', schoolFaction: 'tokyo', notice: 'Not an official product of the rights holders.',
   cutoff: 'Shibuya Incident, up to Mahito vs. Todo',
   terms: { energy: 'Cursed Energy', ce: 'CE', technique: 'Cursed Technique', spirit: 'cursed spirit', flash: 'Black Flash', divergent: 'Divergent Fist', rct: 'Reverse Cursed Technique', simple: 'Simple Domain', amp: 'Domain Amplification', domain: 'Domain Expansion', vow: 'Binding Vow', curtain: 'Curtain', money: '¥', zone: 'the Zone', trait: 'Heavenly Restriction' },
   nodeNames: { 'phys.delayed': 'Divergent Fist', 'phys.focus': 'Black Flash Sense', 'barrier.simple': 'Simple Domain', 'barrier.amp': 'Domain Amplification', 'rct.spark': 'Reverse Cursed Technique', 'domain.inc': 'Incomplete Domain', 'domain.full': 'Domain Expansion', 'reinf.spark': 'Sparks of Black' },
