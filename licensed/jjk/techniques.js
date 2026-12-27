@@ -1,3 +1,4 @@
+import { addMax } from '../../src/engine/maxout.js';
 // LICENSED LAYER – original wording and numbers, but names/characters belong to their rights holders. Do not distribute without permission.
 const S = (id, name, lv, cost, cd, cast, anim, desc, ...d) => ({ id, name, lv, cost, cd, cast, anim, desc, do: d });
 const H = ['guardian', 'rogue'], C = ['spirit'], A = ['guardian', 'rogue', 'spirit'];
@@ -87,3 +88,6 @@ const COUNTER = { limitless: ['ct_return', 'Infinity: Returned', 'It stops a hai
 for (const t in COUNTER) techniques[t].counter = COUNTER[t];
 for (const k of [...techniques.tides.skills, techniques.tenshadows.skills.find(q => q.id === 'elephant')]) for (const d of k.do) if (d.dmg) d.st = [...(d.st || []), ['soaked', 6]]; for (const k of techniques.rot.skills) for (const d of k.do) if (d.dmg) d.st = [...(d.st || []), ['rot', 5]];
 for (const id in techniques) { const t = techniques[id]; t.id = id; t.skills.forEach(s => { s.tech = id; s.c ||= t.c; }); }
+
+const PEAK = { limitless: 'red', tenshadows: 'serpent', boogie: 'swapkick', csm: 'swarm', blood: 'piercing', flames: 'ember', shrine: 'dismantle', projection: 'final', speech: 'blast', strawdoll: 'bignail' };
+for (const id in techniques) addMax(techniques[id], PEAK[id]);
