@@ -73,9 +73,9 @@ export const world = {
 /** Every line runs on the same clock. Loops and shuttles alike go round their list of stops and start again. */
 const sp = (zone, name) => ({ zone, name });
 export const trains = [
-  { id: 'loop', name: 'Yamanote Line', c: '#7ac043', cars: 4, loop: 1, dwell: 16, run: 20, stops: [sp('stShibuya', 'Shibuya'), sp('stHarajuku', 'Harajuku'), sp('stShinjuku', 'Shinjuku'), sp('stAkiba', 'Akihabara'), sp('stAsakusa', 'Asakusa'), sp('stGinza', 'Ginza'), sp('stRoppongi', 'Roppongi')] },
-  { id: 'express', name: 'Tokaido Express', c: '#3a6ab8', cars: 4, dwell: 18, run: 30, crowd: 7, stops: [sp('stSendai', 'Sendai'), sp('stShinjuku', 'Shinjuku'), sp('stYokohama', 'Yokohama'), sp('stNagoya', 'Nagoya'), sp('stOsaka', 'Osaka'), sp('stKyoto', 'Kyoto'), sp('stOsaka', 'Osaka'), sp('stNagoya', 'Nagoya'), sp('stYokohama', 'Yokohama'), sp('stShinjuku', 'Shinjuku')] },
-  { id: 'west', name: 'Musashi Line', c: '#e8763a', cars: 3, dwell: 16, run: 22, crowd: 5, stops: [sp('stHigh', 'Mount Mushiro'), sp('stEishu', 'Eishu'), sp('stShinjuku', 'Shinjuku'), sp('stShibuya', 'Shibuya'), sp('stSato', 'Satozakura'), sp('stShibuya', 'Shibuya'), sp('stShinjuku', 'Shinjuku'), sp('stEishu', 'Eishu')] },
+  { id: 'loop', name: 'Yamanote Line', c: '#7ac043', cars: 7, loop: 1, dwell: 13, run: 12, stops: [sp('stShibuya', 'Shibuya'), sp('stHarajuku', 'Harajuku'), sp('stShinjuku', 'Shinjuku'), sp('stAkiba', 'Akihabara'), sp('stAsakusa', 'Asakusa'), sp('stGinza', 'Ginza'), sp('stRoppongi', 'Roppongi')] },
+  { id: 'express', name: 'Tokaido Express', c: '#3a6ab8', cars: 10, dwell: 13, run: 15, crowd: 7, stops: [sp('stSendai', 'Sendai'), sp('stShinjuku', 'Shinjuku'), sp('stYokohama', 'Yokohama'), sp('stNagoya', 'Nagoya'), sp('stOsaka', 'Osaka'), sp('stKyoto', 'Kyoto'), sp('stOsaka', 'Osaka'), sp('stNagoya', 'Nagoya'), sp('stYokohama', 'Yokohama'), sp('stShinjuku', 'Shinjuku')] },
+  { id: 'west', name: 'Musashi Line', c: '#e8763a', cars: 8, dwell: 13, run: 13, crowd: 5, stops: [sp('stHigh', 'Mount Mushiro'), sp('stEishu', 'Eishu'), sp('stShinjuku', 'Shinjuku'), sp('stShibuya', 'Shibuya'), sp('stSato', 'Satozakura'), sp('stShibuya', 'Shibuya'), sp('stShinjuku', 'Shinjuku'), sp('stEishu', 'Eishu')] },
 ];
 const room = (id, name, w, h, furn, o) => ({ id, name, gen: 'room', w, h, furn, ...o });
 const dn = (id, name, theme, wall, floor, level, mobs, o) => ({ id, name, gen: 'dungeon', theme, wall, floor, w: 72, h: 62, rooms: 9, level, mobs, light: .42, music: 'danger', ...o });
