@@ -13,7 +13,7 @@ export const VARIANTS = {
     toad: ['The Well\'s Unknown Abyss', 32, 18, 13, 'sign', 'Nue and Toad, mixed: a flock of winged toads and as many tongues.', { k: 'summon', mob: 's_abyss', n: 4, dur: 30, cap: 4 }, { k: 'proj', n: 4, spread: 1, spd: 500, r: 6, rng: 240, dmg: .9, pull: 260, st: [['slow', 2.4]], c: '#e0607a', shape: 'line' }, { needs: ['nue', 'toad'] }],
     serpent: ['Great Serpent: Swallow', 44, 22, 18, 'slam', 'It comes up under everybody at once and does not let go.', sum('s_serpent', 30), { k: 'burst', at: 'aim', rng: 230, delay: 18, r: 78, dmg: 5.4, st: [['stun', 1.8], ['expose', 4]], knock: 40, c: '#d8dbe8', shape: 'erupt' }],
     rabbit: ['Rabbit Escape: Stampede', 32, 26, 10, 'sign', 'Instead of hiding you, all of them go the same way.', sum('s_rabbit', 24), { k: 'line', len: 260, r: 34, n: 9, gap: 2, dmg: 1.1, knock: 160, st: [['slow', 1.5]], c: '#f4f4fb', shape: 'swarm' }],
-    elephant: ['Max Elephant: Dropped', 58, 28, 20, 'raise', 'Forget the water. Call it above them.', { k: 'burst', at: 'aim', rng: 240, delay: 26, r: 92, dmg: 8, knock: 240, st: [['stun', 1]], c: '#c98d8c', shape: 'elephant' }, { ...sum('s_elephant', 26), d: 28 }],
+    elephant: ['Max Elephant: Dropped', 58, 28, 20, 'raise', 'Forget the water. Call it above them.', { k: 'burst', at: 'aim', rng: 240, delay: 26, r: 92, dmg: 8, knock: 240, st: [['stun', 1]], c: '#c98d8c', shape: 'elephant' }, { ...sum('s_elephant', 26), d: 27, at: 'aim', rng: 240 }],
   },
   speech: {
     stop: ['"Don\'t Move": Amplified', 36, 22, 7, 'speak', 'Through a megaphone. Everybody who can hear it.', { k: 'cmd', r: 230, arc: 6.4, st: [['stun', 2.3]], back: 2.6 }],
