@@ -9,7 +9,7 @@ export const VARIANTS = {
   },
   tenshadows: {
     dogs: ['Divine Dog: Totality', 38, 24, 14, 'sign', 'What the two of them become as one. It has to be beaten as well.', sum('s_totality', 45), { tame: { mob: 's_totality', hp: 2.6, up: 3 }, needs: ['dogs'] }],
-    nue: ['Nue: Thunderhead', 34, 16, 13, 'sign', 'It climbs, and the sky comes down with it.', sum('s_nue', 22), { k: 'burst', at: 'aim', rng: 240, delay: 16, r: 74, dmg: 4, st: [['paralyze', 2.2]], knock: 40, c: '#ffe45a', shape: 'spark' }],
+    nue: ['Nue: Thunderhead', 34, 16, 13, 'sign', 'It climbs, and the sky comes down with it.', sum('s_nue', 22), { k: 'burst', at: 'aim', rng: 240, delay: 16, r: 74, dmg: 4, st: [['paralyze', 2.2]], knock: 40, c: '#a45aff', shape: 'spark' }],
     toad: ['The Well\'s Unknown Abyss', 32, 18, 13, 'sign', 'Nue and Toad, mixed: six tiny toads on white wings, and as many tongues.', { k: 'summon', mob: 's_abyss', n: 6, dur: 30, cap: 6 }, { k: 'proj', n: 6, spread: 1.2, spd: 500, r: 6, rng: 240, dmg: .6, pull: 260, st: [['slow', 2.4]], c: '#e0607a', shape: 'line' }, { needs: ['nue', 'toad'] }],
     serpent: ['Great Serpent: Swallow', 44, 22, 18, 'slam', 'It comes up under everybody at once and does not let go.', sum('s_serpent', 30), { k: 'burst', at: 'aim', rng: 230, delay: 18, r: 78, dmg: 5.4, st: [['stun', 1.8], ['expose', 4]], knock: 40, c: '#d8dbe8', shape: 'erupt' }],
     rabbit: ['Rabbit Escape: Stampede', 32, 26, 10, 'sign', 'Instead of hiding you, all of them go the same way.', sum('s_rabbit', 24), { k: 'line', len: 260, r: 34, n: 9, gap: 2, dmg: 1.1, knock: 160, st: [['slow', 1.5]], c: '#f4f4fb', shape: 'swarm' }],
