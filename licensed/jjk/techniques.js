@@ -1,4 +1,4 @@
-import { addMax } from '../../src/engine/maxout.js'; import { vary } from './variants.js';
+import { addMax } from '../../src/engine/maxout.js'; import { vary } from './variants.js'; import { setLimbs } from '../../src/engine/limbs.js';
 // LICENSED LAYER – original wording and numbers, but names/characters belong to their rights holders. Do not distribute without permission.
 const S = (id, name, lv, cost, cd, cast, anim, desc, ...d) => ({ id, name, lv, cost, cd, cast, anim, desc, do: d.filter(q => q.k), ...Object.assign({}, ...d.filter(q => !q.k)) });
 const H = ['guardian', 'rogue'], C = ['spirit'], A = ['guardian', 'rogue', 'spirit'];
@@ -22,7 +22,7 @@ export const techniques = {
     S('ratio', '7:3 Strike', 1, 10, 3, 0, 'heavy', 'Hold and release when the marker crosses the 7:3 line.', { k: 'ratio', dmg: 2.7, crit: 2.6 }), S('sweepr', 'Dividing Cut', 7, 14, 5, 7, 'slash2', 'A wide cut through every weak point in reach.', { k: 'cone', r: 62, arc: 3.4, dmg: 2.8, knock: 90, sever: .1, st: [['expose', 3]], c: '#f0d24a', shape: 'slash' }), S('collapse', 'Collapse', 14, 26, 10, 13, 'slam', 'Apply the ratio to the ground and bring everything down.', { k: 'burst', r: 92, dmg: 4.6, delay: 4, knock: 140, st: [['slow', 2]], c: '#b8a888', shape: 'quake' }), S('ot', 'Overtime', 24, 20, 45, 10, 'guard', 'You have worked past your hours. Your output rises sharply.', { k: 'buff', st: [['might', 16], ['armor', 16], ['zone', 6]] })],
     domain: { name: 'Seven-to-Three Ledger', theme: 'grid', r: 145, dur: 10, cost: 80, cast: 32, every: 32, desc: 'Speculative expansion. Every body inside is already divided.', do: [{ k: 'burst', r: 145, dmg: 2, st: [['expose', 1.5]], quiet: 1, c: '#f0d24a' }] } },
   strawdoll: { name: 'Straw Doll Technique', paths: H, rar: 1, c: '#5ab0ff', c2: '#e88a3a', desc: 'Nails, a hammer and an effigy. Stick nails first, then make them hurt.', skills: [
-    S('nails', 'Nail Volley', 1, 7, 2, 6, 'slash1', 'Hammer three nails forward. They stay embedded.', { k: 'proj', n: 3, spread: .3, spd: 460, r: 5, rng: 230, dmg: .7, mark: 1, c: '#8ad0ff', shape: 'nail' }), S('hairpin', 'Hairpin', 1, 14, 4, 5, 'clap', 'Detonate every embedded nail.', { k: 'detonate', dmg: 1.25, r: 34, c: '#5ab0ff' }), S('bignail', 'Driven Nail', 9, 12, 6, 9, 'axe', 'A single nail driven in by hand. Counts as three.', { k: 'cone', r: 34, arc: 1.2, dmg: 2.1, mark: 3, knock: 60, c: '#8ad0ff', shape: 'slash' }), S('resonance', 'Resonance', 15, 26, 12, 14, 'axe', 'Strike the effigy: a marked enemy is hurt at any distance, ignoring guard.', { k: 'resonate', dmg: 3.8, per: .6, rng: 900, c: '#5ab0ff' }), S('scatter', 'Scattered Rain', 25, 26, 14, 10, 'raise', 'Fill the air with nails.', { k: 'proj', n: 12, spread: 1.7, spd: 430, r: 5, rng: 240, dmg: .75, mark: 1, c: '#8ad0ff', shape: 'nail' })],
+    S('nails', 'Nail Volley', 1, 7, 2, 6, 'slash1', 'Hammer three nails forward. They stay embedded.', { k: 'proj', n: 3, spread: .3, spd: 460, r: 5, rng: 230, dmg: .7, mark: 1, c: '#8ad0ff', shape: 'nail' }), S('hairpin', 'Hairpin', 1, 14, 4, 5, 'sign', 'Detonate every embedded nail.', { k: 'detonate', dmg: 1.25, r: 34, c: '#5ab0ff' }), S('bignail', 'Driven Nail', 9, 12, 6, 9, 'axe', 'A single nail driven in by hand. Counts as three.', { k: 'cone', r: 34, arc: 1.2, dmg: 2.1, mark: 3, knock: 60, c: '#8ad0ff', shape: 'slash' }), S('resonance', 'Resonance', 15, 26, 12, 14, 'axe', 'Strike the effigy: a marked enemy is hurt at any distance, ignoring guard.', { k: 'resonate', dmg: 3.8, per: .6, rng: 900, c: '#5ab0ff' }), S('scatter', 'Scattered Rain', 25, 26, 14, 10, 'raise', 'Fill the air with nails.', { k: 'proj', n: 12, spread: 1.7, spd: 430, r: 5, rng: 240, dmg: .75, mark: 1, c: '#8ad0ff', shape: 'nail' })],
     domain: { name: 'Thousand-Nail Effigy', theme: 'straw', r: 145, dur: 10, cost: 80, cast: 32, every: 20, desc: 'Speculative expansion. Everyone inside is the doll.', do: [{ k: 'burst', r: 145, dmg: .8, mark: 1, quiet: 1, c: '#5ab0ff' }] } },
   construct: { name: 'Construction', paths: H, rar: 1, c: '#d8dbe8', c2: '#e8c04a', desc: 'Make matter out of energy. It lasts, and it is painfully inefficient.', skills: [
     S('bullet', 'Constructed Round', 1, 14, 2.5, 4, 'cast', 'One bullet, made from nothing. Fast and precise.', { k: 'proj', spd: 720, r: 4, rng: 330, dmg: 2.2, c: '#ffe9a8', shape: 'bolt' }), S('wall', 'Raised Barrier', 5, 18, 10, 6, 'raise', 'A thick plate absorbs punishment around you.', { k: 'buff', st: [['ward', 7]] }), S('spikes', 'Metal Growth', 11, 24, 8, 10, 'slam', 'Spikes erupt in a line.', { k: 'line', len: 170, r: 20, n: 6, gap: 3, dmg: 2.2, st: [['bleed', 3]], c: '#aeb6c8', shape: 'erupt' }), S('arm', 'Forged Arms', 17, 22, 30, 12, 'sign', 'Build a perfect weapon for your hands: +40% damage.', { k: 'buff', st: [['might', 18]] }), S('barrage', 'Magazine', 26, 46, 16, 12, 'cast2', 'Empty a whole magazine you did not have a second ago.', { k: 'proj', n: 9, spread: .5, burst: 2, spd: 720, r: 4, rng: 330, dmg: 1.2, c: '#ffe9a8', shape: 'bolt' })],
@@ -92,3 +92,19 @@ for (const id in techniques) { const t = techniques[id]; t.id = id; t.skills.for
 const PEAK = { limitless: 'red', tenshadows: 'serpent', boogie: 'swapkick', csm: 'swarm', blood: 'piercing', flames: 'ember', shrine: 'dismantle', projection: 'final', speech: 'blast', strawdoll: 'bignail' };
 for (const id in techniques) addMax(techniques[id], PEAK[id]);
 vary(techniques);
+/* what each takes from the body that performs it: hh both hands, h one, f both legs. Anything not named follows from how it is performed */
+setLimbs(techniques, {
+  limitless: { warp: '', fly: '', blueRush: '', purple: 'hh' },
+  /* every one of them is a shadow puppet, and a puppet takes two hands */
+  tenshadows: Object.fromEntries(['dogs', 'nue', 'toad', 'serpent', 'elephant', 'rabbit', 'general', 'max'].map(k => [k, 'hh'])),
+  boogie: { clap: 'hh', feint: 'hh', pair: 'hh', swapkick: 'hhf', max: 'hhf' },
+  blood: { piercing: 'hh', max: 'hh' },
+  strawdoll: { nails: 'hh', bignail: 'hh', resonance: 'hh', scatter: 'hh', max: 'hh', hairpin: 'h' },
+  projection: { frame: 'f', storyboard: 'f', accel: 'f', final: 'hf', max: 'hf' },
+  puppet: { sword: 'h', max: 'h' },
+  windscythe: { updraft: 'h' },
+  beasts: { reiki: '' },
+  crow: { flock: '', strike: '', eye: '', perch: '', max: '' },
+  inverse: { flip: 'hh' },
+  solo: { riff: 'hh', rhythm: 'hh', feedback: 'hh', solo: 'hh', max: 'hh' },
+});
