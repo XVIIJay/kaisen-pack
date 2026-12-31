@@ -47,7 +47,8 @@ export const VARIANTS = {
     dragon: ['Rainbow Dragon: Double Pass', 66, 34, 17, 'raise', 'The hardest scales in the collection, twice.', { k: 'proj', spd: 460, r: 24, rng: 460, dmg: 4.6, pierce: 99, knock: 200, c: '#d8f0e8', shape: 'dragon' }, { k: 'proj', d: 20, spd: 520, r: 24, rng: 460, dmg: 4.6, pierce: 99, knock: 260, c: '#d8f0e8', shape: 'dragon' }],
   },
   idle: {
-    touch: ['Transfigure: Both Hands', 28, 12, 9, 'cast', 'Hold on, and change more than one thing.', { k: 'touch', rng: 40, dmg: 5, soul: 1, st: [['weak', 5], ['slow', 3]], c: '#a8c8e8' }],
+    touch: ['Idle Transfiguration: Both Hands', 34, 16, 32, 'reach', 'Longer to begin, and far less likely to leave anything behind.', { k: 'soul', rng: 42, dmg: 5, kill: .36, husk: 's_husk', st: [['weak', 5], ['slow', 3]], c: '#a8c8e8' }],
+    spines: ['Hedgehog: Every Direction', 34, 16, 14, 'raise', 'Then all of the points leave.', { k: 'burst', r: 88, dmg: 3, sever: .1, st: [['bleed', 5]], knock: 90, c: '#9ab8d0', shape: 'erupt' }, { k: 'proj', d: 3, n: 14, spread: 6.3, spd: 430, r: 7, rng: 230, dmg: 1.5, pierce: 2, sever: .05, st: [['bleed', 4]], c: '#9ab8d0', shape: 'line' }],
     morph: ['Thorned Sphere', 26, 11, 9, 'raise', 'Every limb a blade, in every direction.', { k: 'burst', r: 92, dmg: 3.6, sever: .1, st: [['bleed', 5]], knock: 120, c: '#9ab8d0', shape: 'erupt' }],
     multiply: ['Body Repel', 54, 24, 16, 'cast2', 'Souls that reject each other, thrown before they come apart.', { k: 'proj', n: 3, spread: .5, spd: 380, r: 18, rng: 380, dmg: 3.2, ex: 64, exDmg: 2, knock: 200, c: '#c8a0d8', shape: 'skull' }],
   },
@@ -68,7 +69,20 @@ export const VARIANTS = {
   tides: {
     jet: ['Water Lance: Pressure', 26, 11, 10, 'cast', 'Narrow enough to cut.', { k: 'beam', len: 330, w: 14, dmg: 1.2, ticks: 18, every: 3, knock: 110, sever: .04, c: '#5ab0f0', st: [['soaked', 8]] }],
     fish: ['Death Swarm: Shoal', 34, 16, 11, 'cast', 'More teeth than water.', { k: 'proj', n: 15, spread: 2.2, burst: 1, spd: 280, r: 8, rng: 340, home: 3.4, dmg: .8, st: [['bleed', 3], ['soaked', 6]], c: '#8ac4f0', shape: 'fish' }],
-    wave: ['Breaking Wave: Undertow', 46, 20, 14, 'slam', 'It takes them with it on the way out.', { k: 'proj', spd: 280, r: 58, rng: 320, dmg: 3.8, pierce: 99, knock: 560, c: '#3a8ad8', shape: 'wave', st: [['soaked', 8], ['slow', 2]] }],
+    wave: ['Breaking Wave: Undertow', 46, 20, 14, 'slam', 'It takes them with it on the way out.', { k: 'proj', spd: 290, r: 64, rng: 340, dmg: 6.2, pierce: 99, knock: 600, c: '#3a8ad8', shape: 'wave', st: [['soaked', 8], ['slow', 2]] }],
+  },
+  pox: {
+    pustule: ['Weeping Sores: Outbreak', 24, 11, 11, 'cast', 'It has had time to spread.', { k: 'proj', n: 12, spread: 6.3, spd: 280, r: 8, rng: 240, dmg: 1, ex: 34, exDmg: .9, st: [['poison', 7]], c: '#b89a4a', shape: 'orb' }],
+    stone: ['Headstone: Family Plot', 32, 16, 14, 'raise', 'Four generations.', ...[0, 1, 2, 3].map(i => ({ k: 'burst', d: i * 7, at: 'aim', rng: 240, delay: 14, r: 42 + i * 11, dmg: 2.4, knock: 60, st: [['stun', .5]], c: '#8a8698', shape: 'crush' }))],
+  },
+  slit: {
+    shears: ['Shears: Open Wide', 22, 9, 10, 'slash2', 'From one end of the street to the other.', { k: 'proj', n: 5, spread: 1.1, spd: 480, r: 12, rng: 300, dmg: 1.6, pierce: 5, sever: .08, st: [['bleed', 5]], c: '#e8dcd8', shape: 'blade' }],
+    snip: ['Snip, Snip, Snip', 28, 13, 9, 'rend', 'She is being thorough.', { k: 'carve', rng: 90, n: 8, gap: 2, r: 30, dmg: .8, sever: .07, st: [['bleed', 6]], c: '#e8dcd8' }],
+  },
+  bearer: {
+    fb_palm: ['Swat: Both Arms', 22, 9, 11, 'rend', 'From both sides at once.', { k: 'cone', r: 84, arc: 3.4, dmg: 5, knock: 860, c: '#c43f3f', shape: 'slash' }, { k: 'burst', d: 1, r: 70, dmg: 1.8, knock: 200, c: '#c43f3f', shape: 'quake' }],
+    fb_bolt: ['Raw Output: Wide Open', 30, 14, 12, 'cast2', 'It has stopped aiming.', { k: 'proj', n: 9, spread: 1.7, burst: 1, spd: 400, r: 11, rng: 320, dmg: 1.6, ex: 44, exDmg: 1.3, knock: 90, c: '#c43f3f', shape: 'orb' }],
+    fb_beam: ['Overflow: Every Way', 56, 26, 24, 'cast2', 'There was too much of it for one direction.', ...[-.84, -.42, 0, .42, .84].map(turn => ({ k: 'beam', turn, len: 330, w: 42, dmg: 1.15, ticks: 26, every: 4, knock: 90, c: '#e8455a' }))],
   },
   shrine: {
     dismantle: ['Dismantle: Drawn Wide', 24, 9, 9, 'slash2', 'One line, from one side of the street to the other.', { k: 'proj', spd: 900, r: 30, scale: 1, scar: .5, rng: 420, dmg: 3.4, pierce: 9, sever: .16, st: [['bleed', 5]], c: '#ffd0d8', shape: 'slash' }],
