@@ -2,6 +2,7 @@
 import { heirs } from './heirs.js'; import { mk } from '../../src/engine/appearance.js';
 import * as C from '../../src/packs/common.js';
 import { techniques } from './techniques.js'; import { npcs, mobs } from './people.js'; import { heads, dress } from './heads.js'; import { world, interiors, territories, raids, trains } from './world.js'; import { quests, lore, events } from './story.js'; import { cityFolk, cityQuests, cityLore } from './cities.js'; import { named, armoury, titles } from './tools.js';
+import { learn } from './learn.js'; for (const k in learn) techniques[k].learn = learn[k];
 /** Techniques that call a creature wear its picture. */
 for (const T of Object.values(techniques)) for (const s of T.skills.flatMap(k => k.r ? [k, k.r] : [k])) for (const d of s.do) if (d.k === 'summon') { const m = mobs.find(q => q.id === d.mob); if (m) d.face = m.app; }
 for (const Q of [...quests, ...cityQuests]) if (/^[grs]_/.test(Q.id)) Q.main = 1;
