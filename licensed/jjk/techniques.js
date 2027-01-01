@@ -100,3 +100,5 @@ setLimbs(techniques, {
   inverse: { flip: 'hh' },
   solo: { riff: 'hh', rhythm: 'hh', feedback: 'hh', solo: 'hh', max: 'hh' },
 });
+/* these move, but what lands is fire or water and not them */
+for (const [t, id] of [['flames', 'jet'], ['beasts', 'reiki']]) { const k = techniques[t].skills.find(k => k.id === id); for (const q of [k, k.r]) if (q) q.blow = 0; }
